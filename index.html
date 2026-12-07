@@ -17,8 +17,6 @@
             --text-muted: #475569;
             --ar-blue: #2563eb;
             --ar-blue-dark: #1d4ed8;
-            --facts-amber: #f59e0b;
-            --facts-amber-dark: #d97706;
             --shadow-card: 0 10px 25px -5px rgba(14, 165, 233, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
         }
 
@@ -35,49 +33,28 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Playful Sky Header */
+        /* Compact Sky Header */
         .hero {
             background: linear-gradient(135deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
             color: #ffffff;
             text-align: center;
-            padding: 2.25rem 1.25rem 3.25rem 1.25rem;
-            border-bottom-left-radius: 32px;
-            border-bottom-right-radius: 32px;
-            box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25);
-            position: relative;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.22);
-            backdrop-filter: blur(4px);
-            padding: 0.35rem 1rem;
-            border-radius: 999px;
-            font-weight: 800;
-            font-size: 0.9rem;
-            letter-spacing: 0.03em;
-            margin-bottom: 0.6rem;
+            padding: 1.25rem 1rem;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            box-shadow: 0 6px 18px rgba(14, 165, 233, 0.22);
         }
 
         h1 {
             font-family: 'Fredoka', sans-serif;
-            font-size: clamp(1.9rem, 4vw, 2.75rem);
-            margin: 0 0 0.4rem 0;
+            font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+            margin: 0;
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
         }
 
-        .hero p {
-            font-size: 1.1rem;
-            margin: 0 auto;
-            max-width: 600px;
-            opacity: 0.95;
-            font-weight: 700;
-        }
-
-        /* Controls Bar (Search + Kid-Friendly Era Pills) */
+        /* Controls Bar (Cleanly separated below header) */
         .controls-wrapper {
             max-width: 1120px;
-            margin: -1.75rem auto 1.75rem auto;
+            margin: 1.5rem auto 1.75rem auto;
             padding: 0 1rem;
         }
 
@@ -94,9 +71,7 @@
             margin: 0 auto 1rem auto;
         }
 
-        .search-box:focus-within {
-            border-color: var(--ar-blue);
-        }
+        .search-box:focus-within { border-color: var(--ar-blue); }
 
         #search-input {
             width: 100%;
@@ -156,7 +131,6 @@
             box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
         }
 
-        /* Aircraft Grid */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -183,7 +157,6 @@
             border-color: #7dd3fc;
         }
 
-        /* Thumbnail Container */
         .thumb-wrap {
             position: relative;
             width: 100%;
@@ -251,7 +224,6 @@
         .era-ww2     { background: #dbeafe; color: #1e40af; }
         .era-jet     { background: #f3e8ff; color: #6b21a8; }
 
-        /* Card Content & Two Action Buttons */
         .card-body {
             padding: 1.15rem 1.25rem 1.35rem 1.25rem;
             display: flex;
@@ -293,9 +265,7 @@
             transition: transform 0.1s ease, filter 0.15s ease;
         }
 
-        .btn:active {
-            transform: scale(0.97);
-        }
+        .btn:active { transform: scale(0.97); }
 
         .btn-ar {
             background: var(--ar-blue);
@@ -320,7 +290,6 @@
             flex-shrink: 0;
         }
 
-        /* Empty Search State */
         .empty-state {
             display: none;
             text-align: center;
@@ -332,7 +301,6 @@
             border: 3px dashed #bae6fd;
         }
 
-        /* Kid-Friendly Facts Modal */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -390,9 +358,7 @@
             cursor: pointer;
         }
 
-        .modal-body {
-            padding: 1.5rem;
-        }
+        .modal-body { padding: 1.5rem; }
 
         .fact-grid {
             display: grid;
@@ -442,9 +408,7 @@
 <body>
 
     <header class="hero">
-        <div class="hero-badge">1:100 SCALE CLASSROOM FLIGHT DECK</div>
         <h1>AR Aircraft Museum</h1>
-        <p>Tap "View in AR" to bring real airplanes into our classroom, or tap "Facts" to learn their story!</p>
     </header>
 
     <div class="controls-wrapper">
@@ -467,16 +431,13 @@
         </div>
     </div>
 
-    <main class="grid" id="catalog-grid">
-        <!-- Cards are populated automatically from AIRCRAFT_LIST below -->
-    </main>
+    <main class="grid" id="catalog-grid"></main>
 
     <div class="empty-state" id="empty-state">
         <h2>No planes found!</h2>
         <p>Try clearing your search or tapping <strong>All Aircraft</strong> above.</p>
     </div>
 
-    <!-- Pilot Fact Card Modal -->
     <div class="modal-backdrop" id="facts-modal" onclick="closeFactsModal(event)">
         <div class="modal-card" onclick="event.stopPropagation()">
             <div class="modal-header">
@@ -523,7 +484,6 @@
     <script>
         const API_URL = "https://script.google.com/macros/s/AKfycbxFBtu9WUcgEeOaGEJQjmDhIrcM-rMwNDvA_oTztDLUCXGNTDmQ_NnAQ4gTMCw4T4n3/exec";
 
-        // EXPANDABILITY: Add new aircraft IDs to this array (or let generate_index.py build it automatically!)
         const AIRCRAFT_IDS = [
             "1903_Wright_Flyer",
             "1916_Albatross_Diii",
@@ -557,7 +517,6 @@
             "2009_Boeing_787"
         ];
 
-        // Optional custom kid-friendly facts (any plane not listed here gets a smart automatic card!)
         const CUSTOM_FACTS = {
             "1903_Wright_Flyer": {
                 role: "First Powered Airplane",
