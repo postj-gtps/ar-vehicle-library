@@ -13,7 +13,7 @@ except ImportError:
 # CONFIGURATION
 # ==============================================================================
 MODELS_DIR = r"G:\My Drive\3d objects\__Models\Vehicles\Real\__Full Size\STLs to process\USDZ_Exports"
-RAW_IMAGES_DIR = r"G:\My Drive\3d objects\__Models\Vehicles\Real\__Full Size\STLs to process\raw_pictures"
+RAW_IMAGES_DIR = r"G:\My Drive\3d objects\__Models\Vehicles\Real\__Full Size\STLs to process\raw_images"
 THUMBNAILS_DIR = r"G:\My Drive\3d objects\__Models\Vehicles\Real\__Full Size\STLs to process\thumbnails"
 
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp", ".bmp")
