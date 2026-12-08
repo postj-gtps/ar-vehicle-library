@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>1:100 Scale AR Aircraft Museum</title>
+    <title>AR Aircraft Museum</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -33,7 +33,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Compact Sky Header */
         .hero {
             background: linear-gradient(135deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
             color: #ffffff;
@@ -51,7 +50,6 @@
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
         }
 
-        /* Controls Bar (Cleanly separated below header) */
         .controls-wrapper {
             max-width: 1120px;
             margin: 1.5rem auto 1.75rem auto;
@@ -318,7 +316,10 @@
         .modal-card {
             background: #ffffff;
             width: 100%;
-            max-width: 540px;
+            max-width: 680px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
             border-radius: 28px;
             overflow: hidden;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
@@ -334,15 +335,16 @@
         .modal-header {
             background: linear-gradient(135deg, #0ea5e9, #2563eb);
             color: #ffffff;
-            padding: 1.35rem 1.5rem;
+            padding: 1.15rem 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-shrink: 0;
         }
 
         .modal-header h3 {
             font-family: 'Fredoka', sans-serif;
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             margin: 0;
         }
 
@@ -358,24 +360,27 @@
             cursor: pointer;
         }
 
-        .modal-body { padding: 1.5rem; }
+        .modal-body {
+            padding: 1.25rem 1.5rem 1.5rem 1.5rem;
+            overflow-y: auto;
+        }
 
         .fact-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
-            margin-bottom: 1.25rem;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 0.65rem;
+            margin-bottom: 1.15rem;
         }
 
         .fact-stat {
             background: #f0f9ff;
             border: 2px solid #bae6fd;
-            border-radius: 16px;
-            padding: 0.75rem 1rem;
+            border-radius: 14px;
+            padding: 0.65rem 0.85rem;
         }
 
         .fact-stat-label {
-            font-size: 0.78rem;
+            font-size: 0.72rem;
             font-weight: 800;
             text-transform: uppercase;
             color: #0284c7;
@@ -383,7 +388,7 @@
 
         .fact-stat-value {
             font-family: 'Fredoka', sans-serif;
-            font-size: 1.15rem;
+            font-size: 1.02rem;
             color: var(--text-dark);
             margin-top: 0.15rem;
         }
@@ -392,11 +397,11 @@
             background: #fffbeb;
             border: 2px solid #fde68a;
             border-radius: 18px;
-            padding: 1rem 1.15rem;
-            font-size: 1.05rem;
+            padding: 0.95rem 1.1rem;
+            font-size: 1.02rem;
             line-height: 1.5;
             color: #451a03;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.15rem;
         }
 
         .modal-actions {
@@ -445,24 +450,7 @@
                 <button class="modal-close" onclick="closeFactsModal()" aria-label="Close">✕</button>
             </div>
             <div class="modal-body">
-                <div class="fact-grid">
-                    <div class="fact-stat">
-                        <div class="fact-stat-label">First Flight</div>
-                        <div class="fact-stat-value" id="modal-year">1903</div>
-                    </div>
-                    <div class="fact-stat">
-                        <div class="fact-stat-label">Aviation Era</div>
-                        <div class="fact-stat-value" id="modal-era">Pioneer Era</div>
-                    </div>
-                    <div class="fact-stat">
-                        <div class="fact-stat-label">Role</div>
-                        <div class="fact-stat-value" id="modal-role">Historic Flyer</div>
-                    </div>
-                    <div class="fact-stat">
-                        <div class="fact-stat-label">Museum Scale</div>
-                        <div class="fact-stat-value">1:100 Scale</div>
-                    </div>
-                </div>
+                <div class="fact-grid" id="modal-fact-grid"></div>
 
                 <div class="fact-story" id="modal-fact">
                     Fun fact text goes here!
@@ -492,6 +480,7 @@
             "1917_Sopwith_Camel",
             "1918_Fokker_DVII",
             "1932_Boeing_P-26_Peashooter",
+            "1932_Boeing_P_26_Peashooter",
             "1934_Lockheed_Model_10_Electra",
             "1935_Bf-109",
             "1935_Boeing_B-17_Flying_Fortress",
@@ -514,31 +503,98 @@
             "1941_Bell_P-39_Airacobra",
             "1941_C-47_Skytrain",
             "1983_Boeing_757",
-            "2009_Boeing_787"
-        ];
+            "2009_Boeing_787",
+            "747-800"
+];
+
+        const FACT_FIELDS = [
+            [
+                        "length",
+                        "Length"
+            ],
+            [
+                        "wingspan",
+                        "Wingspan"
+            ],
+            [
+                        "engine_type",
+                        "Engine Type"
+            ],
+            [
+                        "country_of_origin",
+                        "Country of Origin"
+            ],
+            [
+                        "date_of_first_flight",
+                        "Date of First Flight"
+            ],
+            [
+                        "number_produced",
+                        "Number Produced"
+            ],
+            [
+                        "crew_capacity",
+                        "Crew Capacity"
+            ],
+            [
+                        "passenger_capacity",
+                        "Passenger Capacity"
+            ],
+            [
+                        "range",
+                        "Range"
+            ],
+            [
+                        "top_speed",
+                        "Top Speed"
+            ],
+            [
+                        "service_ceiling",
+                        "Service Ceiling"
+            ],
+            [
+                        "max_takeoff_weight",
+                        "Max Takeoff Weight"
+            ]
+];
 
         const CUSTOM_FACTS = {
             "1903_Wright_Flyer": {
-                role: "First Powered Airplane",
-                fact: "Built by brothers Orville and Wilbur Wright, this wood-and-fabric flyer made the world's first controlled, powered airplane flight at Kitty Hawk, North Carolina—lasting 12 seconds and covering 120 feet!"
+                        "length": "21 ft 1 in",
+                        "wingspan": "40 ft 4 in",
+                        "engine_type": "12 hp Wright water-cooled inline-4",
+                        "country_of_origin": "United States",
+                        "date_of_first_flight": "December 17, 1903",
+                        "number_produced": "1",
+                        "crew_capacity": "1 pilot",
+                        "passenger_capacity": "0",
+                        "range": "852 ft (longest flight)",
+                        "top_speed": "30 mph",
+                        "service_ceiling": "30 ft",
+                        "max_takeoff_weight": "750 lb",
+                        "fact": "Built by brothers Orville and Wilbur Wright, this wood-and-fabric flyer made the world's first controlled, powered airplane flight at Kitty Hawk, North Carolina\u2014lasting 12 seconds and covering 120 feet!"
             },
             "1916_Fokker_Dr1": {
-                role: "WWI Triplane",
-                fact: "With three stacked wings instead of two, this nimble biplane could climb steeply and turn tightly in the sky. It was made famous by the Red Baron!"
+                        "country_of_origin": "Germany",
+                        "date_of_first_flight": "1917",
+                        "fact": "With three stacked wings instead of two, this nimble triplane could climb steeply and turn tightly in the sky. It was made famous by the Red Baron!"
             },
             "1934_Lockheed_Model_10_Electra": {
-                role: "Twin-Engine Airliner",
-                fact: "Famous aviator Amelia Earhart flew a Lockheed Electra on her daring 1937 attempt to fly all the way around the world."
+                        "country_of_origin": "United States",
+                        "date_of_first_flight": "February 23, 1934",
+                        "fact": "Famous aviator Amelia Earhart flew a Lockheed Electra on her daring 1937 attempt to fly all the way around the world."
             },
             "1936_Supermarine_Spitfire": {
-                role: "WWII Fighter",
-                fact: "Known for its sleek elliptical wings that looked like bird wings, the Spitfire was fast, agile, and powered by the famous Rolls-Royce Merlin engine."
+                        "country_of_origin": "United Kingdom",
+                        "date_of_first_flight": "March 5, 1936",
+                        "fact": "Known for its sleek elliptical wings that looked like bird wings, the Spitfire was fast, agile, and powered by the famous Rolls-Royce Merlin engine."
             },
             "2009_Boeing_787": {
-                role: "Dreamliner Jet",
-                fact: "Built mostly from lightweight carbon-fiber composites instead of heavy aluminum, the 787 Dreamliner uses 20% less fuel and has wings that flex smoothly upward in flight!"
+                        "country_of_origin": "United States",
+                        "date_of_first_flight": "December 15, 2009",
+                        "fact": "Built mostly from lightweight carbon-fiber composites instead of heavy aluminum, the 787 Dreamliner uses 20% less fuel and has wings that flex smoothly upward in flight!"
             }
-        };
+};
 
         let activeEra = 'all';
 
@@ -550,26 +606,29 @@
             let eraKey = "ww2";
             let eraLabel = "WWII Era";
             let eraClass = "era-ww2";
-            let defaultRole = "Historic Aircraft";
 
             if (year > 0 && year < 1914) {
                 eraKey = "pioneer"; eraLabel = "Pioneer Era"; eraClass = "era-pioneer";
-                defaultRole = "Early Flying Machine";
             } else if (year >= 1914 && year <= 1918) {
                 eraKey = "ww1"; eraLabel = "WWI Era"; eraClass = "era-ww1";
-                defaultRole = "WWI Biplane / Triplane";
             } else if (year >= 1919 && year <= 1935) {
                 eraKey = "golden"; eraLabel = "Golden Age"; eraClass = "era-golden";
-                defaultRole = "1930s Aviation";
             } else if (year >= 1936 && year <= 1945) {
                 eraKey = "ww2"; eraLabel = "WWII Era"; eraClass = "era-ww2";
-                defaultRole = "WWII Aircraft";
             } else if (year > 1945) {
                 eraKey = "jet"; eraLabel = "Jet Age"; eraClass = "era-jet";
-                defaultRole = "Modern Airliner";
             }
 
             const custom = CUSTOM_FACTS[id] || {};
+            const specs = {};
+            FACT_FIELDS.forEach(([key]) => {
+                let val = (custom[key] || "").toString().trim();
+                if (!val && key === "date_of_first_flight" && year) {
+                    val = String(year);
+                }
+                specs[key] = val || "—";
+            });
+
             return {
                 id,
                 year: year || "Historic",
@@ -578,8 +637,8 @@
                 eraKey,
                 eraLabel,
                 eraClass,
-                role: custom.role || defaultRole,
-                fact: custom.fact || `First flown in ${year || "aviation history"}, the ${name} is displayed here at exact 1:100 scale so you can compare its true size side-by-side with every other plane in our museum!`
+                specs,
+                fact: (custom.fact || "").trim() || `Step right up to the ${name} in Augmented Reality to explore its wings, cockpit, and design up close!`
             };
         }
 
@@ -602,7 +661,7 @@
                             <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
                             </svg>
-                            <span>1:100 Scale Model</span>
+                            <span>AR Aircraft Model</span>
                         </div>
                     </div>
 
@@ -630,9 +689,15 @@
         function openFactsModal(id) {
             const plane = classifyAircraft(id);
             document.getElementById("modal-title").textContent = plane.displayName;
-            document.getElementById("modal-year").textContent = plane.year;
-            document.getElementById("modal-era").textContent = plane.eraLabel;
-            document.getElementById("modal-role").textContent = plane.role;
+
+            const factGrid = document.getElementById("modal-fact-grid");
+            factGrid.innerHTML = FACT_FIELDS.map(([key, label]) => `
+                <div class="fact-stat">
+                    <div class="fact-stat-label">${label}</div>
+                    <div class="fact-stat-value">${plane.specs[key]}</div>
+                </div>
+            `).join("");
+
             document.getElementById("modal-fact").textContent = plane.fact;
             document.getElementById("modal-ar-link").href = `models/${plane.id}.usdz`;
             document.getElementById("modal-page-link").href = `pages/${plane.id}.html`;
