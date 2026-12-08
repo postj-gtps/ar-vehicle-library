@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cirrus Vision jet v1 - AR Aircraft Museum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f0f9ff;
+            color: #0f172a;
+            margin: 0;
+            padding: 1.5rem 1rem 3rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 640px;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 3px solid #bae6fd;
+            box-shadow: 0 14px 30px rgba(14, 165, 233, 0.16);
+        }
+        .header {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            color: #ffffff;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .header h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.75rem;
+            margin: 0;
+        }
+        .thumb {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            display: block;
+            background: #e0f2fe;
+        }
+        .body { padding: 1.5rem; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+        .stat {
+            background: #f0f9ff;
+            border: 2px solid #bae6fd;
+            border-radius: 16px;
+            padding: 0.7rem 0.9rem;
+        }
+        .stat-label {
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #0284c7;
+        }
+        .stat-val {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.05rem;
+            margin-top: 0.15rem;
+            color: #0f172a;
+        }
+        .story {
+            background: #fffbeb;
+            border: 2px solid #fde68a;
+            border-radius: 18px;
+            padding: 1rem 1.15rem;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: #451a03;
+            margin-bottom: 1.25rem;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            width: 100%;
+            min-height: 52px;
+            border-radius: 14px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            margin-bottom: 0.75rem;
+        }
+        .btn-ar {
+            background: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 4px 0 #1d4ed8;
+        }
+        .btn-back {
+            background: #f1f5f9;
+            color: #334155;
+            border: 2px solid #cbd5e1;
+            margin-bottom: 0;
+        }
+        .btn img { width: 22px; height: 22px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <h1>Cirrus Vision jet v1</h1>
+        </div>
+        <img class="thumb" src="../thumbnails/Cirrus_Vision_jet_v1.png" alt="Cirrus Vision jet v1" onerror="this.style.display='none'">
+        <div class="body">
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-label">Length</div>
+                    <div class="stat-val">—</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Wingspan</div>
+                    <div class="stat-val">—</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Engine Type</div>
+                    <div class="stat-val">—</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Country of Origin</div>
+                    <div class="stat-val">—</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Date of First Flight</div>
+                    <div class="stat-val">—</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Number Produced</div>
+                    <div class="stat-val">—</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Crew Capacity</div>
+                    <div class="stat-val">—</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Passenger Capacity</div>
+                    <div class="stat-val">—</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Range</div>
+                    <div class="stat-val">—</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Top Speed</div>
+                    <div class="stat-val">—</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Service Ceiling</div>
+                    <div class="stat-val">—</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Max Takeoff Weight</div>
+                    <div class="stat-val">—</div>
+                </div>
+            </div>
+            <div class="story">Step right up to the Cirrus Vision jet v1 in Augmented Reality to explore its wings, cockpit, and design up close!</div>
+            <a rel="ar" href="../models/Cirrus_Vision_jet_v1.usdz" class="btn btn-ar">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/%3E%3Cpolyline points='3.27 6.96 12 12.01 20.73 6.96'/%3E%3Cline x1='12' y1='22.08' x2='12' y2='12'/%3E%3C/svg%3E" alt="">
+                <span>View in AR</span>
+            </a>
+            <a href="../index.html" class="btn btn-back">← Back to AR Aircraft Museum</a>
+        </div>
+    </div>
+</body>
+</html>
